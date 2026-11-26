@@ -1,0 +1,13 @@
+-- ==========================================
+-- 4. TABELA: cupom_desconto
+-- ==========================================
+CREATE TABLE cupom_desconto (
+    id_cupom_desconto SERIAL PRIMARY KEY,
+    codigo_cupom VARCHAR(30) NOT NULL,
+    percentual_desconto DECIMAL(5,2),
+    valor_desconto_fixo DECIMAL(10,2),
+    data_validade TIMESTAMP NOT NULL,
+    ativo BOOLEAN DEFAULT TRUE,
+
+    CONSTRAINT uq_cupom_desconto_codigo UNIQUE (codigo_cupom)
+);
