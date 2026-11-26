@@ -1,0 +1,16 @@
+-- ==========================================
+-- 3. TABELA: alimento
+-- ==========================================
+CREATE TABLE alimento (
+    id_alimento SERIAL PRIMARY KEY,
+    nome VARCHAR(120) NOT NULL,
+    porcao_padrao_gramas DECIMAL(8,2) NOT NULL,
+    calorias_base DECIMAL(8,2) NOT NULL,
+    proteinas_g DECIMAL(6,2),
+    carboidratos_g DECIMAL(6,2),
+    gorduras_g DECIMAL(6,2),
+    fk_usuario INT,
+
+    CONSTRAINT uq_alimento_nome UNIQUE (nome),
+    CONSTRAINT fk_alimento_usuario FOREIGN KEY (fk_usuario) REFERENCES usuario(id_usuario) ON DELETE SET NULL
+);
