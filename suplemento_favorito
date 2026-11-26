@@ -1,0 +1,12 @@
+-- ==========================================
+-- 7. TABELA: suplemento_favorito
+-- ==========================================
+CREATE TABLE suplemento_favorito (
+    id_suplemento_favorito SERIAL PRIMARY KEY,
+    fk_usuario INT NOT NULL,
+    fk_suplemento INT NOT NULL,
+    data_adicao TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+
+    CONSTRAINT fk_suplemento_favorito_usuario FOREIGN KEY (fk_usuario) REFERENCES usuario(id_usuario) ON DELETE CASCADE,
+    CONSTRAINT fk_suplemento_favorito_suplemento FOREIGN KEY (fk_suplemento) REFERENCES suplemento(id_suplemento) ON DELETE CASCADE
+);
